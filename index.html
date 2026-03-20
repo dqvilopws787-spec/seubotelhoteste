@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seu Botelho Barbearia | Tiradentes, Campo Grande - MS</title>
+<meta name="description" content="Seu Botelho Barbearia em Campo Grande, MS. Barbearia premium no bairro Tiradentes. Corte, barba, acabamento. Av. José Nogueira Vieira, 395. Agende online!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#c9a84c;--gold2:#e8d08a;--gold3:#f5e6c0;
+  --dk:#0a0a0a;--dk2:#111111;--dk3:#1a1a1a;--dk4:#222222;
+  --gy:#888;--lt:#f5f0e8;--wh:#fff;
+  --rd:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Raleway',sans-serif;background:var(--dk);color:var(--wh);-webkit-font-smoothing:antialiased;padding-bottom:80px;overflow-x:hidden}
+
+/* ─── REVEAL ─── */
+[data-reveal]{opacity:0;will-change:opacity,transform;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+[data-reveal="up"]   {transform:translateY(36px)}
+[data-reveal="left"] {transform:translateX(-28px)}
+[data-reveal="scale"]{transform:scale(0.88)}
+[data-reveal="fade"] {transform:none}
+[data-reveal].in{opacity:1;transform:none!important}
+[data-delay="1"]{transition-delay:.08s}[data-delay="2"]{transition-delay:.16s}
+[data-delay="3"]{transition-delay:.24s}[data-delay="4"]{transition-delay:.32s}
+[data-delay="5"]{transition-delay:.40s}[data-delay="6"]{transition-delay:.48s}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#000 0%,#0d0d0d 60%,#1a1500 100%);
+}
+
+/* Gold particles */
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.p{position:absolute;border-radius:50%;background:rgba(201,168,76,0.15);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(110%) scale(.3);opacity:0}8%{opacity:.8}92%{opacity:.3}100%{transform:translateY(-10%) scale(1);opacity:0}}
+.p:nth-child(1){width:3px;height:3px;left:10%;animation-duration:12s;animation-delay:0s}
+.p:nth-child(2){width:2px;height:2px;left:25%;animation-duration:15s;animation-delay:2s}
+.p:nth-child(3){width:4px;height:4px;left:40%;animation-duration:10s;animation-delay:1s}
+.p:nth-child(4){width:2px;height:2px;left:58%;animation-duration:14s;animation-delay:3s}
+.p:nth-child(5){width:3px;height:3px;left:72%;animation-duration:11s;animation-delay:.5s}
+.p:nth-child(6){width:2px;height:2px;left:85%;animation-duration:13s;animation-delay:4s}
+.p:nth-child(7){width:5px;height:5px;left:18%;animation-duration:16s;animation-delay:6s}
+.p:nth-child(8){width:2px;height:2px;left:92%;animation-duration:10s;animation-delay:5s}
+
+/* Gold line top */
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+.hero-inner{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:60px 24px 48px;position:relative;z-index:1;gap:24px;
+  text-align:center;
+}
+
+/* Crown logo */
+.logo-wrap{animation:heroIn .8s .1s both}
+.logo-crown{font-size:48px;line-height:1;filter:drop-shadow(0 0 20px rgba(201,168,76,0.6));animation:crownGlow 3s ease-in-out infinite}
+@keyframes crownGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(201,168,76,0.4))}50%{filter:drop-shadow(0 0 28px rgba(201,168,76,0.9))}}
+
+.logo-divider{display:flex;align-items:center;gap:12px;margin:8px 0;animation:heroIn .8s .2s both}
+.logo-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold));max-width:60px}
+.logo-line.r{background:linear-gradient(90deg,var(--gold),transparent)}
+.logo-stars{color:var(--gold);font-size:10px;letter-spacing:4px}
+
+.hero h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(36px,10vw,56px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:2px;
+  animation:heroIn .9s .3s both;
+}
+.hero h1 .seu{font-size:.5em;font-weight:700;color:var(--gold2);letter-spacing:6px;display:block;margin-bottom:4px}
+.hero h1 .botelho{background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h1 .barbearia{font-size:.35em;font-weight:700;letter-spacing:8px;color:rgba(255,255,255,0.7);display:block;margin-top:4px}
+
+@keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.hero-meta{display:flex;flex-direction:column;gap:8px;animation:heroIn .9s .45s both}
+.hero-loc{color:rgba(255,255,255,0.6);font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:.5px}
+.hero-stars{display:flex;align-items:center;justify-content:center;gap:8px}
+.si{color:var(--gold);font-size:16px;letter-spacing:2px}
+.st{color:rgba(255,255,255,0.8);font-size:13px;font-weight:600}
+
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;animation:heroIn .9s .55s both}
+.hbadge{
+  font-size:11px;font-weight:600;color:var(--gold2);
+  background:rgba(201,168,76,0.1);
+  padding:5px 12px;border-radius:100px;
+  border:1px solid rgba(201,168,76,0.3);
+  letter-spacing:.5px;
+}
+.hbadge.green{color:#7fff6a;background:rgba(127,255,106,0.08);border-color:rgba(127,255,106,0.25)}
+
+.hero-cta{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;animation:heroIn .9s .65s both}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:17px 24px;border-radius:var(--rd);
+  font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;
+  text-decoration:none;border:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;letter-spacing:.5px;
+  transition:transform .12s ease,opacity .12s ease;
+  position:relative;overflow:hidden;
+}
+.btn:active{transform:scale(0.96);opacity:.9}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#a07830,var(--gold));color:#000;box-shadow:0 6px 24px rgba(201,168,76,0.35)}
+.btn-outline{background:transparent;color:var(--gold2);border:1.5px solid rgba(201,168,76,0.5)}
+.btn-whats{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 4px 16px rgba(37,211,102,0.3)}
+
+.wave{display:block;width:100%;height:40px;flex-shrink:0}
+
+/* ─── SECTIONS ─── */
+section{padding:52px 20px}
+.sl{
+  font-family:'Cinzel',serif;font-size:10px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;color:var(--gold);
+  margin-bottom:10px;display:flex;align-items:center;gap:10px;
+}
+.sl::before,.sl::after{content:'';display:block;height:1px;background:linear-gradient(90deg,var(--gold),transparent);flex:1;max-width:40px}
+.sl::after{background:linear-gradient(90deg,transparent,var(--gold))}
+h2{font-family:'Cinzel',serif;font-size:clamp(22px,5vw,30px);font-weight:700;color:var(--wh);line-height:1.2;margin-bottom:20px;letter-spacing:1px}
+p{font-size:14.5px;line-height:1.8;color:var(--gy)}
+
+/* ─── SOBRE ─── */
+.sobre{background:var(--dk2)}
+.sobre-card{
+  background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.03));
+  border-radius:var(--rd);padding:24px;margin-top:22px;
+  border:1px solid rgba(201,168,76,0.2);position:relative;overflow:hidden;
+}
+.sobre-card::before{content:'✂';position:absolute;right:-8px;bottom:-8px;font-size:80px;opacity:.05;transform:rotate(-20deg)}
+.sobre-card p{font-size:14px;color:var(--gold3);font-weight:500;line-height:1.7}
+
+/* ─── SERVIÇOS ─── */
+.servicos{background:var(--dk)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:26px}
+.card{
+  background:var(--dk3);border-radius:var(--rd);overflow:hidden;
+  border:1px solid rgba(201,168,76,0.12);
+  transition:transform .12s ease,border-color .12s ease;
+}
+.card:active{transform:scale(0.95);border-color:rgba(201,168,76,0.4)}
+.card.in .cp svg{animation:svgPop .5s .1s both}
+@keyframes svgPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}70%{transform:scale(1.1) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.cp{width:100%;height:110px;display:flex;align-items:center;justify-content:center;position:relative}
+.cb{padding:14px;border-top:1px solid rgba(201,168,76,0.1)}
+.cb h3{font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:var(--gold2);margin-bottom:4px;letter-spacing:.5px}
+.cb p{font-size:11.5px;color:var(--gy);line-height:1.5}
+
+/* ─── AGENDAMENTO ─── */
+.agendamento{background:var(--dk2);position:relative;overflow:hidden}
+.agendamento::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;background:rgba(201,168,76,0.04);border-radius:50%}
+
+.form-wrap{
+  background:var(--dk3);border-radius:var(--rd);padding:24px;
+  margin-top:24px;border:1px solid rgba(201,168,76,0.2);
+}
+
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.form-group label{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:10px;padding:13px 16px;
+  color:var(--wh);font-family:'Raleway',sans-serif;font-size:14px;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .2s;outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--gold)}
+.form-group select option{background:var(--dk3);color:var(--wh)}
+.form-group textarea{resize:none;height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.form-note{font-size:11.5px;color:var(--gy);text-align:center;margin-top:16px;line-height:1.6}
+.form-note a{color:var(--gold);text-decoration:none}
+
+.success-msg{
+  display:none;text-align:center;padding:24px;
+  background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);
+  border-radius:var(--rd);margin-top:16px;
+}
+.success-msg .icon{font-size:36px;margin-bottom:8px}
+.success-msg h3{font-family:'Cinzel',serif;color:#7fff6a;font-size:16px;margin-bottom:8px}
+.success-msg p{font-size:13px;color:rgba(255,255,255,0.7)}
+
+/* ─── CONTATO ─── */
+.contato{background:var(--dk)}
+.cb2{
+  display:flex;align-items:center;gap:15px;
+  background:var(--dk3);border-radius:var(--rd);padding:18px;
+  text-decoration:none;margin-top:13px;
+  border:1px solid rgba(201,168,76,0.12);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease,border-color .12s ease;
+}
+.cb2:active{transform:scale(0.97);border-color:rgba(201,168,76,0.4)}
+.cb2.in .arr{animation:arrowSlide .5s .2s both}
+@keyframes arrowSlide{0%{transform:translateX(-8px);opacity:0}100%{transform:none;opacity:1}}
+.cbico{
+  width:46px;height:46px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:20px;
+  background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.05));
+  border:1px solid rgba(201,168,76,0.2);
+}
+.cb2 span{display:block;font-size:11px;color:var(--gy);margin-bottom:2px;letter-spacing:.5px}
+.cb2 strong{font-size:15px;color:var(--wh);font-weight:600}
+.arr{margin-left:auto;color:var(--gold)}
+
+/* ─── HORÁRIO ─── */
+.horario{background:var(--dk2);padding:48px 20px}
+.horario .sl{justify-content:center}
+.horario h2{text-align:center}
+.hinfo{
+  margin-top:20px;background:var(--dk3);
+  border-radius:var(--rd);border:1px solid rgba(201,168,76,0.15);
+  overflow:hidden;
+}
+.hr{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13.5px;color:rgba(255,255,255,0.6);
+  padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.hr:last-child{border-bottom:none}
+.hr .day{font-weight:600;color:rgba(255,255,255,0.85)}
+.hr span:last-child{
+  color:var(--gold2);font-weight:600;
+  background:rgba(201,168,76,0.1);
+  padding:4px 12px;border-radius:100px;font-size:12px;
+}
+.hr.closed span:last-child{color:#ff6b6b;background:rgba(255,107,107,0.1)}
+
+/* ─── LOCALIZAÇÃO ─── */
+.localizacao{background:var(--dk)}
+.mc{
+  margin-top:22px;border-radius:var(--rd);overflow:hidden;
+  border:1px solid rgba(201,168,76,0.2);
+}
+.mc a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:36px 24px;text-decoration:none;
+  background:linear-gradient(135deg,var(--dk3),var(--dk4));
+  min-height:200px;border-radius:var(--rd);
+}
+.mc-pin{font-size:52px;animation:crownGlow 3s ease-in-out infinite}
+.mc-addr{text-align:center}
+.mc-addr strong{font-family:'Cinzel',serif;font-size:15px;color:var(--gold2);display:block;margin-bottom:6px}
+.mc-addr span{font-size:12px;color:var(--gy)}
+.mc-btn{
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--gold),#a07830);
+  color:#000;padding:12px 22px;border-radius:10px;
+  font-size:13px;font-weight:700;letter-spacing:.5px;
+}
+.ac{
+  background:var(--dk3);border-radius:var(--rd);padding:20px;
+  margin-top:14px;border:1px solid rgba(201,168,76,0.12);
+  display:flex;flex-direction:column;gap:13px;
+}
+.ar{display:flex;align-items:flex-start;gap:12px;font-size:13.5px;color:var(--gy)}
+.ar svg{flex-shrink:0;margin-top:2px;color:var(--gold)}
+
+/* ─── PROVA SOCIAL ─── */
+.prova{
+  background:linear-gradient(135deg,#0a0a00,#1a1500,#0d0d00);
+  padding:52px 20px;position:relative;overflow:hidden;
+}
+.prova::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(201,168,76,0.08) 0%,transparent 70%)}
+.rb{text-align:center;margin:28px 0}
+.rn{font-family:'Cinzel',serif;font-size:80px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rs{font-size:28px;color:var(--gold);margin:10px 0;letter-spacing:4px;animation:starGlow 2s ease-in-out infinite}
+@keyframes starGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.5) drop-shadow(0 0 10px var(--gold))}}
+.rc{color:rgba(255,255,255,0.5);font-size:13px;letter-spacing:1px}
+.prova h2{text-align:center}
+.prova .sl{justify-content:center;color:rgba(201,168,76,0.6)}
+.pt{color:rgba(255,255,255,0.7);font-size:14.5px;line-height:1.8;margin-top:18px;text-align:center}
+
+/* ─── LGBTQ / EMPREENDEDORAS ─── */
+.badges-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.pill{font-size:11px;font-weight:600;padding:6px 14px;border-radius:100px;letter-spacing:.3px}
+.pill-rainbow{background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffd43b,#69db7c,#4dabf7,#da77f2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;border:1px solid rgba(255,255,255,0.15)}
+.pill-purple{color:#da77f2;background:rgba(218,119,242,0.1);border:1px solid rgba(218,119,242,0.25)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:#000;color:rgba(255,255,255,0.4);
+  padding:36px 20px;font-size:12.5px;line-height:1.9;
+  border-top:1px solid rgba(201,168,76,0.2);position:relative;
+}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+footer h3{font-family:'Cinzel',serif;color:var(--gold2);font-size:18px;margin-bottom:14px;letter-spacing:1px}
+footer a{color:var(--gold);text-decoration:none}
+.fd{border:none;border-top:1px solid rgba(255,255,255,0.07);margin:22px 0 14px}
+.fc{font-size:11px;color:rgba(255,255,255,0.2);text-align:center}
+
+/* ─── STICKY CTA ─── */
+.scta{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(10,10,10,0.97);backdrop-filter:blur(16px);
+  padding:12px 20px 22px;
+  border-top:1px solid rgba(201,168,76,0.2);
+  z-index:100;display:flex;gap:10px;
+  transform:translateY(110%);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.scta.show{transform:none}
+.scta a{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px;border-radius:12px;font-weight:700;font-size:13px;
+  text-decoration:none;-webkit-tap-highlight-color:transparent;letter-spacing:.3px;
+  transition:transform .1s ease,opacity .1s ease;
+}
+.scta a:active{transform:scale(0.95);opacity:.88}
+.s-agendar{background:linear-gradient(135deg,var(--gold),#a07830);color:#000}
+.s-whats{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff}
+
+/* ─── PROGRESS BAR ─── */
+.pbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;z-index:200;border-radius:0 2px 2px 0}
+</style>
+</head>
+<body>
+
+<div class="pbar" id="pbar"></div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="particles">
+    <div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div>
+    <div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="logo-wrap" style="animation:heroIn .8s .1s both">
+      <img 
+        src="data:image/png;base64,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" 
+        alt="Seu Botelho Barbearia" 
+        style="width:160px;height:160px;border-radius:50%;object-fit:cover;
+               box-shadow:0 0 40px rgba(201,168,76,0.5), 0 0 80px rgba(201,168,76,0.2);
+               border:2px solid rgba(201,168,76,0.4);
+               animation:crownGlow 3s ease-in-out infinite"
+      >
+    </div>
+
+    <div class="logo-divider" style="animation:heroIn .8s .3s both">
+      <div class="logo-line"></div>
+      <span class="logo-stars">✦ ✦ ✦</span>
+      <div class="logo-line r"></div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-loc">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+        Tiradentes · Campo Grande, MS
+      </div>
+      <div class="hero-stars">
+        <span class="si">★★★★★</span>
+        <span class="st">4,9 · <strong>201 avaliações</strong></span>
+      </div>
+    </div>
+
+    <div class="hero-badges">
+      <div class="hbadge green">🟢 Aberto · Fecha 20:00</div>
+      <div class="hbadge">✦ Premium</div>
+      <div class="hbadge">🏳️‍🌈 LGBTQ+ Friendly</div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#agendamento" class="btn btn-gold">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Agendar Horário
+      </a>
+      <a href="https://wa.me/5567991455040" target="_blank" class="btn btn-whats">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="tel:6799145504" class="btn btn-outline">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        (67) 99145-5040
+      </a>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 375 40" preserveAspectRatio="none" fill="#111111">
+    <path d="M0 40 C80 0 220 0 375 40 L375 40 L0 40Z"/>
+  </svg>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre">
+  <div class="sl" data-reveal="fade">Nossa história</div>
+  <h2 data-reveal="up" data-delay="1">Excelência em cada<br>detalhe</h2>
+  <p data-reveal="up" data-delay="2">A Seu Botelho Barbearia é referência em Campo Grande para quem busca um corte perfeito, uma barba impecável e uma experiência premium. Localizada no bairro Tiradentes, nossa equipe combina técnica, estilo e acolhimento.</p>
+  <div class="sobre-card" data-reveal="up" data-delay="3">
+    <p>✦ Barbearia premium com ambiente sofisticado — um espaço inclusivo, acolhedor e dedicado a realçar o melhor em cada cliente.</p>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos">
+  <div class="sl" data-reveal="fade">O que fazemos</div>
+  <h2 data-reveal="up" data-delay="1">Serviços</h2>
+  <div class="cg">
+    <div class="card" data-reveal="scale" data-delay="1">
+      <div class="cp" style="background:linear-gradient(135deg,#1a1500,#2a2000)">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+          <!-- scissors stylized -->
+          <circle cx="28" cy="28" r="8" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          <circle cx="52" cy="28" r="8" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          <line x1="34" y1="34" x2="58" y2="58" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="46" y1="34" x2="22" y2="58" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="28" cy="28" r="3" fill="#c9a84c"/>
+          <circle cx="52" cy="28" r="3" fill="#c9a84c"/>
+        </svg>
+      </div>
+      <div class="cb"><h3>Corte de Cabelo</h3><p>Degradê, navalhado, clássico</p></div>
+    </div>
+    <div class="card" data-reveal="scale" data-delay="2">
+      <div class="cp" style="background:linear-gradient(135deg,#130d00,#201500)">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+          <!-- beard/face -->
+          <path d="M20 30 Q20 55 40 62 Q60 55 60 30 Q60 18 40 18 Q20 18 20 30Z" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          <path d="M28 44 Q34 52 40 54 Q46 52 52 44" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.1)" stroke-linecap="round"/>
+          <circle cx="33" cy="34" r="2.5" fill="#c9a84c"/>
+          <circle cx="47" cy="34" r="2.5" fill="#c9a84c"/>
+          <path d="M20 30 Q15 20 20 14 Q28 8 40 10 Q52 8 60 14 Q65 20 60 30" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="cb"><h3>Barba</h3><p>Modelagem, design e acabamento</p></div>
+    </div>
+    <div class="card" data-reveal="scale" data-delay="3">
+      <div class="cp" style="background:linear-gradient(135deg,#0d1300,#151f00)">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+          <!-- razor blade -->
+          <rect x="22" y="30" width="36" height="20" rx="4" fill="none" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="30" y1="30" x2="30" y2="50" stroke="#c9a84c" stroke-width="1.5"/>
+          <line x1="50" y1="30" x2="50" y2="50" stroke="#c9a84c" stroke-width="1.5"/>
+          <rect x="26" y="26" width="8" height="6" rx="2" fill="rgba(201,168,76,0.3)" stroke="#c9a84c" stroke-width="1.5"/>
+          <rect x="46" y="26" width="8" height="6" rx="2" fill="rgba(201,168,76,0.3)" stroke="#c9a84c" stroke-width="1.5"/>
+          <!-- sparkle -->
+          <path d="M60 18 L61 15 L62 18 L65 19 L62 20 L61 23 L60 20 L57 19Z" fill="#c9a84c" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="cb"><h3>Navalhado</h3><p>Acabamento preciso e suave</p></div>
+    </div>
+    <div class="card" data-reveal="scale" data-delay="4">
+      <div class="cp" style="background:linear-gradient(135deg,#130010,#1a0018)">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+          <!-- crown + star combo -->
+          <path d="M20 55 L20 40 L30 50 L40 30 L50 50 L60 40 L60 55Z" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.08)" stroke-linejoin="round"/>
+          <rect x="18" y="55" width="44" height="6" rx="3" fill="rgba(201,168,76,0.2)" stroke="#c9a84c" stroke-width="1.5"/>
+          <circle cx="20" cy="40" r="3" fill="#c9a84c"/>
+          <circle cx="40" cy="30" r="3" fill="#c9a84c"/>
+          <circle cx="60" cy="40" r="3" fill="#c9a84c"/>
+        </svg>
+      </div>
+      <div class="cb"><h3>Pacote Premium</h3><p>Corte + Barba + Acabamento</p></div>
+    </div>
+    <div class="card" data-reveal="scale" data-delay="5">
+      <div class="cp" style="background:linear-gradient(135deg,#001313,#001a1a)">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+          <!-- bottle/product -->
+          <rect x="30" y="22" width="20" height="38" rx="5" fill="none" stroke="#c9a84c" stroke-width="2"/>
+          <rect x="34" y="16" width="12" height="10" rx="3" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+          <rect x="36" y="12" width="8" height="6" rx="2" fill="rgba(201,168,76,0.3)"/>
+          <path d="M34 35 Q40 32 46 35" stroke="#c9a84c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- drops -->
+          <path d="M16 26 Q16 21 19 23 Q22 21 22 26 Q22 30 19 30 Q16 30 16 26Z" fill="#c9a84c" opacity="0.6"/>
+          <path d="M58 30 Q58 26 60.5 27.5 Q63 26 63 30 Q63 33.5 60.5 33.5 Q58 33.5 58 30Z" fill="#c9a84c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="cb"><h3>Hidratação</h3><p>Tratamento capilar e barba</p></div>
+    </div>
+    <div class="card" data-reveal="scale" data-delay="6">
+      <div class="cp" style="background:linear-gradient(135deg,#0d0d1a,#121225)">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+          <!-- pigment/color -->
+          <circle cx="40" cy="38" r="16" fill="none" stroke="#c9a84c" stroke-width="2"/>
+          <path d="M30 28 Q40 18 50 28 Q60 38 50 48 Q40 58 30 48 Q20 38 30 28Z" fill="rgba(201,168,76,0.08)"/>
+          <path d="M40 22 L40 54M26 30 L54 46M26 46 L54 30" stroke="#c9a84c" stroke-width="1" opacity="0.4"/>
+          <circle cx="40" cy="38" r="5" fill="#c9a84c" opacity="0.5"/>
+          <path d="M38 16 Q40 10 42 16" stroke="#c9a84c" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="cb"><h3>Coloração</h3><p>Luzes, mechas e coloração</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="agendamento" id="agendamento">
+  <div class="sl" data-reveal="fade">Reserve seu horário</div>
+  <h2 data-reveal="up" data-delay="1">Agendamento<br>Online</h2>
+  <p data-reveal="up" data-delay="2">Escolha o serviço, dia e horário. Confirmaremos via WhatsApp.</p>
+
+  <div class="form-wrap" data-reveal="up" data-delay="3">
+    <form id="bookingForm">
+      <div class="form-group">
+        <label>Seu nome</label>
+        <input type="text" id="fname" placeholder="Nome completo" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" id="fphone" placeholder="(67) 9 9999-9999" required>
+        </div>
+        <div class="form-group">
+          <label>Serviço</label>
+          <select id="fservice" required>
+            <option value="">Selecione</option>
+            <option>Corte de Cabelo</option>
+            <option>Barba</option>
+            <option>Corte + Barba</option>
+            <option>Navalhado</option>
+            <option>Pacote Premium</option>
+            <option>Hidratação</option>
+            <option>Coloração</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" id="fdate" required>
+        </div>
+        <div class="form-group">
+          <label>Horário</label>
+          <select id="ftime" required>
+            <option value="">Selecione</option>
+            <option>08:00</option><option>08:30</option>
+            <option>09:00</option><option>09:30</option>
+            <option>10:00</option><option>10:30</option>
+            <option>11:00</option><option>11:30</option>
+            <option>13:00</option><option>13:30</option>
+            <option>14:00</option><option>14:30</option>
+            <option>15:00</option><option>15:30</option>
+            <option>16:00</option><option>16:30</option>
+            <option>17:00</option><option>17:30</option>
+            <option>18:00</option><option>18:30</option>
+            <option>19:00</option><option>19:30</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observação (opcional)</label>
+        <textarea id="fobs" placeholder="Algum detalhe especial..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;margin-top:4px">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Confirmar Agendamento
+      </button>
+      <p class="form-note">Ao confirmar, você será redirecionado ao WhatsApp para finalizar o agendamento com a equipe.</p>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      <div class="icon">✅</div>
+      <h3>Solicitação Enviada!</h3>
+      <p>Abrindo WhatsApp para confirmar seu agendamento com a equipe da Seu Botelho.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato">
+  <div class="sl" data-reveal="fade">Fale conosco</div>
+  <h2 data-reveal="up" data-delay="1">Contato</h2>
+  <a href="https://wa.me/5567991455040" target="_blank" class="cb2" data-reveal="up" data-delay="2">
+    <div class="cbico">💬</div>
+    <div><span>WhatsApp</span><strong>wa.me/5567991455040</strong></div>
+    <svg class="arr" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </a>
+  <a href="tel:6799145504" class="cb2" data-reveal="up" data-delay="3">
+    <div class="cbico">📞</div>
+    <div><span>Telefone</span><strong>(67) 99145-5040</strong></div>
+    <svg class="arr" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </a>
+  <a href="https://instagram.com" target="_blank" class="cb2" data-reveal="up" data-delay="4">
+    <div class="cbico">📸</div>
+    <div><span>Instagram</span><strong>@seubotelho</strong></div>
+    <svg class="arr" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </a>
+</section>
+
+<!-- HORÁRIO -->
+<section class="horario">
+  <div class="sl" data-reveal="fade">Funcionamento</div>
+  <h2 data-reveal="up" data-delay="1">Horário de Atendimento</h2>
+  <div class="hinfo" data-reveal="up" data-delay="2">
+    <div class="hr"><span class="day">Segunda-feira</span><span>08:00 – 20:00</span></div>
+    <div class="hr"><span class="day">Terça-feira</span><span>08:00 – 20:00</span></div>
+    <div class="hr"><span class="day">Quarta-feira</span><span>08:00 – 20:00</span></div>
+    <div class="hr"><span class="day">Quinta-feira</span><span>08:00 – 20:00</span></div>
+    <div class="hr"><span class="day">Sexta-feira</span><span>08:00 – 20:00</span></div>
+    <div class="hr"><span class="day">Sábado</span><span>08:00 – 18:00</span></div>
+    <div class="hr closed"><span class="day">Domingo</span><span>Fechado</span></div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="localizacao">
+  <div class="sl" data-reveal="fade">Nos encontre</div>
+  <h2 data-reveal="up" data-delay="1">Localização</h2>
+  <div class="mc" data-reveal="scale" data-delay="2">
+    <a href="https://maps.google.com/?q=Seu+Botelho+Barbearia+Av+José+Nogueira+Vieira+395+Tiradentes+Campo+Grande+MS" target="_blank">
+      <div class="mc-pin">📍</div>
+      <div class="mc-addr">
+        <strong>Av. José Nogueira Vieira, 395</strong>
+        <span>Tiradentes · Campo Grande, MS · 79042-010</span>
+      </div>
+      <div class="mc-btn">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        Ver Rota
+      </div>
+    </a>
+  </div>
+  <div class="ac" data-reveal="up" data-delay="3">
+    <div class="ar">
+      <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+      <div>Av. José Nogueira Vieira, 395 · Tiradentes<br>Campo Grande · MS · 79042-010</div>
+    </div>
+    <div class="ar">
+      <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div>Seg–Sex: 08:00–20:00 · Sáb: 08:00–18:00</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA SOCIAL -->
+<section class="prova">
+  <div class="sl" data-reveal="fade">Reputação</div>
+  <h2 data-reveal="up" data-delay="1">O que nossos<br>clientes dizem</h2>
+  <div class="rb" data-reveal="scale" data-delay="2">
+    <div class="rn" id="ratingNum">0,0</div>
+    <div class="rs">★★★★★</div>
+    <div class="rc">201 AVALIAÇÕES NO GOOGLE</div>
+  </div>
+  <p class="pt" data-reveal="up" data-delay="3">Mais de 200 clientes avaliaram a Seu Botelho Barbearia com nota 4,9 — um reflexo do nosso compromisso com qualidade, técnica e acolhimento em cada atendimento.</p>
+  <div class="badges-row" data-reveal="up" data-delay="4">
+    <span class="pill pill-rainbow">🏳️‍🌈 Empresa LGBTQ+ Friendly</span>
+    <span class="pill pill-purple">💜 Empresa de Empreendedoras</span>
+  </div>
+</section>
+
+<footer>
+  <h3>Seu Botelho Barbearia</h3>
+  <p>Av. José Nogueira Vieira, 395 · Tiradentes<br>Campo Grande · MS · 79042-010</p>
+  <p style="margin-top:8px"><a href="tel:6799145504">(67) 99145-5040</a> · Seg–Sex: 08:00–20:00</p>
+  <hr class="fd">
+  <p class="fc">© 2025 Seu Botelho Barbearia · Todos os direitos reservados</p>
+</footer>
+
+<div class="scta" id="scta">
+  <a href="#agendamento" class="s-agendar">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+    Agendar
+  </a>
+  <a href="https://wa.me/5567991455040" target="_blank" class="s-whats">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+// ── SET MIN DATE ──
+const dateInput = document.getElementById('fdate');
+const today = new Date();
+today.setDate(today.getDate() + 1);
+dateInput.min = today.toISOString().split('T')[0];
+
+// ── FORM SUBMIT → WHATSAPP ──
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name    = document.getElementById('fname').value;
+  const phone   = document.getElementById('fphone').value;
+  const service = document.getElementById('fservice').value;
+  const date    = document.getElementById('fdate').value;
+  const time    = document.getElementById('ftime').value;
+  const obs     = document.getElementById('fobs').value;
+
+  const d = new Date(date + 'T12:00:00');
+  const dateFormatted = d.toLocaleDateString('pt-BR', {weekday:'long',day:'2-digit',month:'long'});
+
+  let msg = `Olá! Gostaria de agendar um horário na *Seu Botelho Barbearia* 💈\n\n`;
+  msg += `👤 *Nome:* ${name}\n`;
+  msg += `📱 *WhatsApp:* ${phone}\n`;
+  msg += `✂️ *Serviço:* ${service}\n`;
+  msg += `📅 *Data:* ${dateFormatted}\n`;
+  msg += `🕐 *Horário:* ${time}\n`;
+  if(obs) msg += `📝 *Obs:* ${obs}\n`;
+  msg += `\nAguardo confirmação. Obrigado! 🙏`;
+
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+
+  setTimeout(() => {
+    window.open('https://wa.me/5567991455040?text=' + encodeURIComponent(msg), '_blank');
+  }, 800);
+});
+
+// ── SCROLL REVEAL ──
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.10, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+// ── PROGRESS BAR ──
+const pbar = document.getElementById('pbar');
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if(!ticking){ requestAnimationFrame(() => {
+    pbar.style.width = Math.min(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100,100)+'%';
+    ticking = false;
+  }); ticking = true; }
+}, { passive: true });
+
+// ── STICKY CTA ──
+const scta = document.getElementById('scta');
+window.addEventListener('scroll', () => {
+  scta.classList.toggle('show', window.scrollY > 300);
+}, { passive: true });
+
+// ── RATING COUNTER ──
+const rEl = document.getElementById('ratingNum');
+let counted = false;
+new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting && !counted){
+      counted = true;
+      const dur = 1400, start = performance.now();
+      const tick = (now) => {
+        const t = Math.min((now-start)/dur,1);
+        const ease = 1-Math.pow(1-t,3);
+        rEl.textContent = (ease*4.9).toFixed(1).replace('.',',');
+        if(t<1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  });
+}, {threshold:0.5}).observe(rEl);
+
+// ── TOUCH FEEDBACK ──
+document.querySelectorAll('.btn,.cb2,.card').forEach(el => {
+  el.addEventListener('touchstart', () => {}, { passive: true });
+});
+
+// ── SMOOTH SCROLL FOR ANCHOR ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
